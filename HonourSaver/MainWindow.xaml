@@ -1,0 +1,52 @@
+<Window x:Class="HonourSaver.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Honour Saver" Icon="honoursaver.ico"
+        Width="900" Height="500" MinWidth="720" MinHeight="380"
+        Loaded="Window_Loaded">
+    <Grid x:Name="root" Margin="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <DockPanel>
+            <Label Content="_Profile folder:" Target="{Binding ElementName=pathText}" VerticalAlignment="Center" />
+            <Button DockPanel.Dock="Right" Content="_Browse..." Margin="8,0,0,0" Click="Browse_Click" />
+            <TextBox x:Name="pathText" Margin="8,0,0,0" VerticalContentAlignment="Center" />
+        </DockPanel>
+
+        <Grid Grid.Row="1" Margin="0,12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition />
+                <ColumnDefinition Width="256" />
+            </Grid.ColumnDefinitions>
+            <ListView x:Name="runList" SelectionMode="Single" BorderThickness="1"
+                      BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}" SelectionChanged="RunList_SelectionChanged" AutomationProperties.Name="Honour runs">
+                <ListView.Resources>
+                    <SolidColorBrush x:Key="ListViewItemPillFillBrush" Color="Transparent" />
+                </ListView.Resources>
+                <ListView.View>
+                    <GridView>
+                        <GridViewColumn Header="Character" Width="130" DisplayMemberBinding="{Binding Character}" />
+                        <GridViewColumn Header="Level" Width="60" DisplayMemberBinding="{Binding Level}" />
+                        <GridViewColumn Header="Location" Width="85" DisplayMemberBinding="{Binding Location}" />
+                        <GridViewColumn Header="Played" Width="100" DisplayMemberBinding="{Binding PlayedText}" />
+                        <GridViewColumn Header="Last saved" Width="130" DisplayMemberBinding="{Binding SavedText}" />
+                        <GridViewColumn Header="Status" Width="75" DisplayMemberBinding="{Binding Status}" />
+                    </GridView>
+                </ListView.View>
+            </ListView>
+            <Image x:Name="savePicture" Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Top" AutomationProperties.Name="Save image" />
+        </Grid>
+
+        <DockPanel Grid.Row="2">
+            <Button x:Name="restore" DockPanel.Dock="Right" Content="Restore Honour Mode" Margin="8,0,0,0" IsEnabled="False"
+                    Style="{DynamicResource AccentButtonStyle}" Click="Restore_Click" />
+            <Button DockPanel.Dock="Right" Content="_Open backups" Margin="8,0,0,0" Click="OpenBackups_Click" />
+            <Button DockPanel.Dock="Right" Content="_Refresh" IsDefault="True" Margin="8,0,0,0" Click="Refresh_Click" />
+            <TextBlock x:Name="status" TextWrapping="Wrap" VerticalAlignment="Center" AutomationProperties.LiveSetting="Polite" />
+        </DockPanel>
+    </Grid>
+</Window>

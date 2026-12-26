@@ -27,11 +27,11 @@ Yes
 
 ## 🛠️ **How to Use the Tool**
 
-Before you start, make sure you have **[.NET 8.0.0](https://dotnet.microsoft.com/es-es/download/dotnet/thank-you/sdk-8.0.404-windows-x64-installer)** installed if you're using the compressed version.
+Before you start, make sure you have the **[.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0)** installed if you're using the compressed version.
 
 ### 📥 **Download Options**
-- 📦 [Download Compressed Version (Recommended)](https://github.com/nay-cat/HonourSaver/releases/download/release/HonourSaver.rar)  
-- 💾 [Download Direct Executable](https://github.com/nay-cat/HonourSaver/releases/download/executable/HonourSaver.exe)
+- 📦 [Download Compressed Version (Recommended)](https://github.com/nay-cat/HonourSaver/releases/latest/download/HonourSaver.zip)  
+- 💾 [Download Direct Executable](https://github.com/nay-cat/HonourSaver/releases/latest/download/HonourSaver.exe)
 
 ---
 
@@ -42,24 +42,20 @@ Before you start, make sure you have **[.NET 8.0.0](https://dotnet.microsoft.com
 2. **Close the game.**
 
 3. **Open the tool:**  
-   - Load your saved games and select the GUID of the Honor Mode save you want to recover. Refer to the image for guidance.
+   - Select the run you want to recover. Its status is **Lost**.
 
-4. **Click "Reactivate Honour Mode":**  
-   - If everything works correctly, you'll see a **"Success"** message.
+4. **Click "Restore Honour Mode":**  
+   - If everything works correctly, its status changes to **Honour**.
 
 5. **Launch the game again:**  
-   - Your Honor Mode save should now be restored!
+   - Your Honor Mode save should now be restored! If Steam shows a cloud conflict, keep the local files.
 
 ---
-![image](https://github.com/user-attachments/assets/fca688b1-df3e-4742-8f3e-b93b5180fdd3)
-
-### 📹 **Video Tutorial**
-
-👉 [Tutorial](https://streamable.com/j1rdxb)
+![image](screenshot.png)
 
 Any error with your save?
 
-When using this tool a backup is created with your profile8.lsf file just in case, if you notice any error when opening the game, simply delete the modified file and remove the “.backup” from the profile8.lsf.backup file name.
+Click **Open backups**. Every restore keeps the original files there, copy them back with the game closed.
 
 ### Know Issues
 
