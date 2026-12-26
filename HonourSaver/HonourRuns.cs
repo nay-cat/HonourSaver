@@ -23,13 +23,15 @@ public static class HonourRuns
     public static List<SaveStore> FindStores(string profileDir, string? steamDir)
     {
         var stores = new List<SaveStore> { new("Local", Path.Combine(profileDir, "profile8.lsf"), Path.Combine(profileDir, "Savegames", "Story")) };
-        if (steamDir == null || !Directory.Exists(Path.Combine(steamDir, "userdata"))) return stores;
+        if (steamDir == null || !Directory.Exists(Path.Combine(steamDir, "userdata"))) { return stores; }
 
         foreach (var account in Directory.GetDirectories(Path.Combine(steamDir, "userdata")))
         {
             var remote = Path.Combine(account, "1086940", "remote");
             if (Directory.Exists(remote))
+            {
                 stores.Add(new("Steam " + Path.GetFileName(account), Path.Combine(remote, "_PROFILE_Public", "profile8.lsf"), Path.Combine(remote, "_SAVE_Public", "Savegames", "Story")));
+            }
         }
         return stores;
     }
@@ -47,7 +49,7 @@ public static class HonourRuns
 
     public static void Restore(Guid id, List<SaveStore> stores, string backupRoot)
     {
-        if (IsGameRunning()) throw new InvalidOperationException("Close Baldur's Gate 3 first.");
+        if (IsGameRunning()) { throw new InvalidOperationException("Close Baldur's Gate 3 first."); }
 
         var backup = Path.Combine(backupRoot, DateTime.Now.ToString("yyyy-MM-dd HH-mm-ss"));
         var work = Directory.CreateTempSubdirectory("HonourSaver").FullName;
@@ -57,9 +59,11 @@ public static class HonourRuns
             // local last, so it stays the newest copy
             foreach (var store in Enumerable.Reverse(stores))
             {
-                if (TryRead(store.Profile, ReadLostIds)?.Contains(id) == true) Add(store.Profile, target => FixProfile(store.Profile, target, id));
+                if (TryRead(store.Profile, ReadLostIds)?.Contains(id) == true) { Add(store.Profile, target => FixProfile(store.Profile, target, id)); }
                 foreach (var save in HonourSaves(store))
-                    if (TryRead(save, ReadSave) is { IsLost: true } run && run.Id == id) Add(save, target => FixSave(save, target));
+                {
+                    if (TryRead(save, ReadSave) is { IsLost: true } run && run.Id == id) { Add(save, target => FixSave(save, target)); }
+                }
 
                 void Add(string file, Action<string> fix)
                 {
@@ -69,7 +73,7 @@ public static class HonourRuns
                     changes.Add((file, prepared, Path.Combine(backup, store.Name, Path.GetFileName(Path.GetDirectoryName(file))!, name)));
                 }
             }
-            if (changes.Count == 0) throw new InvalidOperationException("This run is not lost.");
+            if (changes.Count == 0) { throw new InvalidOperationException("This run is not lost."); }
 
             foreach (var (target, _, original) in changes)
             {
@@ -83,9 +87,13 @@ public static class HonourRuns
             }
             catch (Exception e) when (e is IOException or UnauthorizedAccessException)
             {
+                var message = $"{e.Message}\n\nBackup: {backup}";
                 foreach (var (target, _, original) in changes)
-                    try { File.Copy(original, target, true); } catch (Exception x) when (x is IOException or UnauthorizedAccessException) { }
-                throw new IOException($"{e.Message}\n\nBackup: {backup}", e);
+                {
+                    try { File.Copy(original, target, true); }
+                    catch (Exception x) when (x is IOException or UnauthorizedAccessException) { message += $"\nNot recovered: {target}"; }
+                }
+                throw new IOException(message, e);
             }
         }
         finally { Directory.Delete(work, true); }
@@ -149,9 +157,9 @@ public static class HonourRuns
     static void FixProfile(string source, string target, Guid id)
     {
         var profile = LoadLsf(File.ReadAllBytes(source));
-        foreach (var list in LostNodes(profile)) list.RemoveAll(node => LostId(node) == id);
+        foreach (var list in LostNodes(profile)) { list.RemoveAll(node => LostId(node) == id); }
         SaveLsf(profile, target);
-        if (ReadLostIds(target).Contains(id)) throw new InvalidDataException("The profile could not be fixed.");
+        if (ReadLostIds(target).Contains(id)) { throw new InvalidDataException("The profile could not be fixed."); }
     }
 
     static void FixSave(string source, string target)
@@ -182,7 +190,7 @@ public static class HonourRuns
             using var writer = PackageWriterFactory.Create(build, target);
             writer.Write();
         }
-        if (ReadSave(target).IsLost) throw new InvalidDataException("The save could not be fixed.");
+        if (ReadSave(target).IsLost) { throw new InvalidDataException("The save could not be fixed."); }
     }
 
     static Node MetaNode(Resource meta) => meta.Regions["MetaData"].Children["MetaData"][0];

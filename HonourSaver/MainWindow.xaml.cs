@@ -28,7 +28,7 @@ public partial class MainWindow : Window
     async void Browse_Click(object sender, RoutedEventArgs e)
     {
         var dialog = new OpenFolderDialog { Title = "Select the folder that contains profile8.lsf" };
-        if (dialog.ShowDialog(this) != true) return;
+        if (dialog.ShowDialog(this) != true) { return; }
         pathText.Text = dialog.FolderName;
         await LoadRuns();
     }
@@ -36,7 +36,7 @@ public partial class MainWindow : Window
     async Task LoadRuns()
     {
         var folder = Environment.ExpandEnvironmentVariables(pathText.Text.Trim());
-        if (File.Exists(Path.Combine(folder, "Public", "profile8.lsf"))) folder = Path.Combine(folder, "Public");
+        if (File.Exists(Path.Combine(folder, "Public", "profile8.lsf"))) { folder = Path.Combine(folder, "Public"); }
         if (!File.Exists(Path.Combine(folder, "profile8.lsf")))
         {
             runList.ItemsSource = null;
@@ -74,7 +74,7 @@ public partial class MainWindow : Window
     {
         try
         {
-            if (HonourRuns.ReadThumbnail(save) is not { } webp) return null;
+            if (HonourRuns.ReadThumbnail(save) is not { } webp) { return null; }
             using var image = new MagickImage(webp);
             return BitmapFrame.Create(new MemoryStream(image.ToByteArray(MagickFormat.Bmp)), BitmapCreateOptions.None, BitmapCacheOption.OnLoad);
         }
@@ -83,7 +83,7 @@ public partial class MainWindow : Window
 
     async void Restore_Click(object sender, RoutedEventArgs e)
     {
-        if (runList.SelectedItem is not HonourRun run) return;
+        if (runList.SelectedItem is not HonourRun run) { return; }
         root.IsEnabled = false;
         status.Text = "Restoring...";
         try
@@ -102,6 +102,6 @@ public partial class MainWindow : Window
     void OpenBackups_Click(object sender, RoutedEventArgs e)
     {
         Directory.CreateDirectory(Backups);
-        Process.Start(new ProcessStartInfo(Backups) { UseShellExecute = true });
+        Process.Start(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Windows), "explorer.exe"), $"\"{Backups}\"");
     }
 }
